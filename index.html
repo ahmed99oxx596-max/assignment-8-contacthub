@@ -1,0 +1,353 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ContactHub - Smart Contact Manager</title>
+
+<link rel="icon" href="favicon.png">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<!-- Bootstrap (local) -->
+<link rel="stylesheet" href="css/bootstrap.css">
+
+<!-- Bootstrap Icons (CDN) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<!-- SweetAlert2 (CDN) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- Soft background shapes -->
+<div class="bg-decor" aria-hidden="true">
+<span class="blob blob-blue"></span>
+<span class="blob blob-violet"></span>
+<span class="blob blob-emerald"></span>
+</div>
+
+<!-- Header -->
+<header class="header" id="header">
+<div class="header-inner">
+<div class="header-bar">
+
+<!-- Logo -->
+<a class="brand" href="#">
+<span class="brand-tile">
+<i class="bi bi-person-vcard"></i>
+</span>
+<span class="brand-text">
+<span class="brand-title">Contact<span>Hub</span></span>
+<span class="brand-sub">Smart Contact Manager</span>
+</span>
+</a>
+
+<!-- Actions -->
+<div class="header-actions">
+
+<button class="add-btn" id="addContactBtn" type="button">
+<i class="bi bi-plus-lg"></i>
+<span class="add-btn-label">Add Contact</span>
+</button>
+
+<button class="icon-btn" type="button" aria-label="Notifications">
+<i class="bi bi-bell"></i>
+</button>
+
+<button class="icon-btn" type="button" aria-label="Settings">
+<i class="bi bi-gear"></i>
+</button>
+
+<div class="profile-avatar" title="Ahmed Ayman">A</div>
+
+</div>
+
+</div>
+</div>
+</header>
+
+<!-- Main -->
+<main class="main">
+
+<!-- Stats -->
+<section class="stats" id="quick-stats">
+<div class="stats-grid">
+
+<div class="stat-card">
+<div class="stat-inner">
+<div class="stat-icon stat-icon-blue">
+<i class="bi bi-people-fill"></i>
+</div>
+<div>
+<p class="stat-label">Total</p>
+<p class="stat-value" id="totalCount">0</p>
+</div>
+</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-inner">
+    <div class="stat-icon stat-icon-amber">
+<i class="bi bi-star-fill"></i>
+</div>
+<div>
+<p class="stat-label">Favorites</p>
+<p class="stat-value" id="favoritesCount">0</p>
+</div>
+</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-inner">
+<div class="stat-icon stat-icon-rose">
+<i class="bi bi-heart-pulse-fill"></i>
+</div>
+<div>
+<p class="stat-label">Emergency</p>
+<p class="stat-value" id="emergencyCount">0</p>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<div class="content">
+
+<!-- Contacts column -->
+<div class="main-col">
+
+<section class="contacts-header" id="contacts-header">
+<div class="contacts-heading">
+<div>
+<h2 class="page-title">All Contacts</h2>
+<p class="page-sub" id="contactsSubtitle">Manage and organize your 0 contacts</p>
+</div>
+</div>
+
+<!-- Search -->
+<div class="search-wrap">
+<span class="search-icon">
+<i class="bi bi-search"></i>
+</span>
+<input type="text" id="searchInput" class="search-input"
+placeholder="Search by name, phone, or email..." autocomplete="off">
+</div>
+</section>
+
+<section id="contacts-grid">
+<div class="contacts-grid" id="contactsGrid"></div>
+</section>
+
+</div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+
+<section class="panel" id="favorites-section">
+<div class="panel-head panel-head-fav">
+<div class="panel-icon panel-icon-amber">
+<i class="bi bi-star-fill"></i>
+</div>
+<div>
+<h2 class="panel-title">Favorites</h2>
+<p class="panel-sub">Quick access to starred contacts</p>
+</div>
+</div>
+<div class="panel-body" id="favoritesList"></div>
+</section>
+
+<section class="panel" id="emergency-contacts">
+<div class="panel-head panel-head-emerg">
+<div class="panel-icon panel-icon-rose">
+<i class="bi bi-heart-pulse-fill"></i>
+</div>
+<div>
+<h2 class="panel-title">Emergency</h2>
+<p class="panel-sub">Important contacts for urgent calls</p>
+</div>
+</div>
+<div class="panel-body" id="emergencyList"></div>
+</section>
+Instinct:
+[index.html 3/5]
+            </aside>
+
+        </div>
+
+        <!-- Small screens: favorites + emergency below the list -->
+        <div class="mobile-panels">
+
+            <section class="panel">
+                <div class="panel-head panel-head-fav">
+                    <div class="panel-icon panel-icon-amber panel-icon-sm">
+                        <i class="bi bi-star-fill"></i>
+                    </div>
+                    <div>
+                        <h2 class="panel-title panel-title-sm">Favorites</h2>
+                        <p class="panel-sub panel-sub-sm">Quick access</p>
+                    </div>
+                </div>
+                <div class="panel-body panel-body-grid" id="favoritesListMobile"></div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-head panel-head-emerg">
+                    <div class="panel-icon panel-icon-rose panel-icon-sm">
+                        <i class="bi bi-heart-pulse-fill"></i>
+                    </div>
+                    <div>
+                        <h2 class="panel-title panel-title-sm">Emergency</h2>
+                        <p class="panel-sub panel-sub-sm">Urgent contacts</p>
+                    </div>
+                </div>
+                <div class="panel-body panel-body-grid" id="emergencyListMobile"></div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Add / Edit Contact Modal -->
+    <div class="modal" id="contactModal">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+
+        <div class="modal-wrap">
+            <div class="modal-dialog">
+
+                <!-- Modal Header -->
+                <div class="modal-head">
+                    <h2 class="modal-title" id="modalTitle">Add New Contact</h2>
+                    <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+
+                <!-- Modal Form -->
+                <form id="contactForm" novalidate>
+
+                    <!-- Photo -->
+                    <div class="avatar-picker">
+                        <div class="avatar-preview" id="avatarPreview">
+                            <i class="bi bi-person"></i>
+                        </div>
+
+                        <label class="photo-btn" for="avatarInput">
+                            <i class="bi bi-camera"></i>
+                            <span>Change Photo</span>
+                        </label>
+                        <input type="file" id="avatarInput" accept="image/*" class="visually-hidden-input">
+
+                        <input type="hidden" id="avatarPath" value="">
+                    </div>
+
+                    <!-- Full Name -->
+                    <div class="field">
+                        <label for="contactName">Full Name <span class="req">*</span></label>
+                        <input type="text" id="contactName" class="input" placeholder="Enter full name"
+                            autocomplete="off">
+                        <p class="err" id="contactNameError">Name should contain only letters and spaces (2-50
+                            characters)</p>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="field">
+                        <label for="contactPhone">Phone Number <span class="req">*</span></label>
+
+
+                        <input type="text" id="contactPhone" class="input" placeholder="e.g., 01012345678"
+                            inputmode="tel" autocomplete="off">
+                        <p class="err" id="contactPhoneError">Please enter a valid Egyptian phone number</p>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="field">
+                        <label for="contactEmail">Email Address</label>
+                        <input type="text" id="contactEmail" class="input" placeholder="name@example.com"
+                            autocomplete="off">
+                        <p class="err" id="contactEmailError">Please enter a valid email address</p>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="field">
+                        <label for="contactAddress">Address</label>
+                        <input type="text" id="contactAddress" class="input" placeholder="Enter address"
+                            autocomplete="off">
+                    </div>
+
+                    <!-- Group -->
+                    <div class="field">
+                        <label for="contactGroup">Group</label>
+                        <select id="contactGroup" class="input select">
+                            <option value="">Select a group</option>
+                            <option value="family">Family</option>
+                            <option value="friends">Friends</option>
+                            <option value="work">Work</option>
+                            <option value="school">School</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Notes -->
+                    <div class="field">
+                        <label for="contactNotes">Notes</label>
+                        <textarea id="contactNotes" class="input textarea" rows="2"
+                            placeholder="Add notes about this contact"></textarea>
+                    </div>
+
+                    <!-- Checkboxes -->
+                    <div class="checks">
+                        <label class="check" for="contactFavorite">
+                            <input type="checkbox" id="contactFavorite" class="check-input check-input-fav">
+                            <span class="check-text">
+                                <i class="bi bi-star-fill check-icon-fav"></i>Favorite
+                            </span>
+                        </label>
+
+                        <label class="check" for="contactEmergency">
+                            <input type="checkbox" id="contactEmergency" class="check-input check-input-emerg">
+                            <span class="check-text">
+                                <i class="bi bi-heart-pulse-fill check-icon-emerg"></i>Emergency
+                            </span>
+                        </label>
+                    </div>
+
+                    <input type="hidden" id="contactId" value="">
+
+                    <!-- Actions -->
+                    <div class="modal-actions">
+                        <button type="button" class="btn-cancel" id="cancelModalBtn">Cancel</button>
+                        <button type="submit" class="btn-save">
+                            <i class="bi bi-check-lg"></i>Save Contact
+                        </button>
+                        </div>
+
+</form>
+
+</div>
+</div>
+</div>
+
+
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="js/index.js"></script>
+
+</body>
+
+</html>
